@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Italiano</title>
+<meta name="theme-color" content="#1d4f91">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Italiano">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<style>
+/* VOICE calm, focused study tool
+   IDEA a hand-painted Amalfi majolica tile holding one word at a time
+   PICTURE the card itself, large, on a deep cobalt ground
+   COLOUR cobalt ground, white card, lemon accent; masculine azure, feminine terracotta
+   TYPE system serif for Italian words, system sans for everything else (offline-safe) */
+:root{
+  --bg:#1d4f91;--bg2:#163d70;--card:#fffdf8;--ink:#14213a;--mute:#5b6780;
+  --lemon:#f3c623;--m:#1f6fd1;--f:#c4502c;--line:#e4e1d8;
+  --again:#c4502c;--hard:#b07d12;--good:#2c7a4b;--easy:#1f6fd1;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{--bg:#0f2442;--bg2:#0a1a31;--card:#1a2438;--ink:#eef1f7;--mute:#9aa6bd;--line:#2c3953;--m:#6aa8ff;--f:#ff8a63}}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:#fff;font:16px/1.5 var(--sans);-webkit-tap-highlight-color:transparent;overflow-x:clip;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.wrap{max-width:560px;margin:0 auto;padding:16px 18px 28px;min-height:100%;display:flex;flex-direction:column}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+h1{font:600 28px/1.05 var(--serif);margin:0;letter-spacing:.2px}
+h1 span{color:var(--lemon)}
+.pill{font-size:13px;padding:5px 10px;border-radius:99px;background:rgba(255,255,255,.12);white-space:nowrap}
+.pill.off{background:rgba(243,198,35,.22);color:#ffe58a}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:10px 16px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--lemon);outline-offset:2px}
+.big{width:100%;background:var(--lemon);color:#1a1a1a;font-weight:700;font-size:18px;min-height:56px}
+.big:disabled{opacity:.45;cursor:default}
+.ghost{background:rgba(255,255,255,.12);color:#fff}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:6px 0 18px}
+.stat{background:var(--bg2);border-radius:16px;padding:14px 12px}
+.stat b{display:block;font:600 clamp(28px,8vw,38px)/1 var(--serif)}
+.stat small{color:#c9d6ee;font-size:13px}
+.tile{background:var(--card);color:var(--ink);border-radius:22px;padding:22px;box-shadow:0 2px 0 rgba(0,0,0,.08),0 18px 40px -18px rgba(0,0,0,.5)}
+.sect{margin-top:22px}
+.sect h2{font:600 15px/1.2 var(--sans);color:#c9d6ee;margin:0 0 10px}
+.lesson{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid rgba(255,255,255,.12)}
+.lesson:first-of-type{border-top:0}
+.lesson .t{flex:1}
+.bar{height:6px;border-radius:9px;background:rgba(255,255,255,.15);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--lemon)}
+.lesson .n{font-size:13px;color:#c9d6ee;white-space:nowrap}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>button{flex:1 1 140px}
+label.set{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid rgba(255,255,255,.12)}
+select,input[type=number]{font:inherit;font-size:16px;background:var(--bg2);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:8px 10px;min-height:44px}
+input[type=checkbox]{width:24px;height:24px;accent-color:var(--lemon)}
+.hint{font-size:13px;color:#c9d6ee}
+/* study */
+#study{display:none;flex:1;flex-direction:column}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.top .bar{flex:1;margin:0}
+.card{flex:1;min-height:340px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;cursor:pointer;position:relative;user-select:none}
+.kind{position:absolute;top:18px;left:22px;font-size:13px;color:var(--mute)}
+.spk{position:absolute;top:10px;right:12px;width:44px;height:44px;padding:0;border-radius:50%;background:transparent;color:var(--mute);font-size:22px}
+.front{font:600 clamp(30px,8vw,46px)/1.15 var(--serif);text-wrap:balance}
+.front.en{font:500 clamp(24px,6.5vw,34px)/1.25 var(--sans)}
+.art-m{color:var(--m)}.art-f{color:var(--f)}
+.g-m{border-bottom:4px solid var(--m)}.g-f{border-bottom:4px solid var(--f)}
+.ask{margin-top:10px;color:var(--mute);font-size:15px}
+.back{display:none;margin-top:22px;padding-top:20px;border-top:1px dashed var(--line);width:100%}
+.back .ans{font:600 clamp(22px,6vw,30px)/1.25 var(--serif)}
+.back .ans.en{font:500 clamp(20px,5.5vw,26px)/1.3 var(--sans)}
+.back .note{margin-top:10px;color:var(--mute);font-size:15px}
+.gtag{display:inline-block;margin-top:10px;font-size:13px;padding:3px 9px;border-radius:99px;color:#fff}
+.flipped .back{display:block}
+.rate{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
+.rate button{color:#fff;font-weight:600;padding:8px 4px;display:flex;flex-direction:column;align-items:center;line-height:1.2}
+.rate button small{font-weight:400;font-size:13px;opacity:.85}
+.r1{background:var(--again)}.r2{background:var(--hard)}.r3{background:var(--good)}.r4{background:var(--easy)}
+#show{margin-top:14px}
+.done{text-align:center}
+.done b{font:600 44px/1 var(--serif)}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:12px;font-size:15px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw}
+#toast.on{opacity:1}
+@media (prefers-reduced-motion:no-preference){.card.flipped .back{animation:rise .18s ease-out}@keyframes rise{from{opacity:0;transform:translateY(6px)}}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><h1>Italiano<span>.</span></h1><span id="net" class="pill">Offline ready</span></header>
+
+  <main id="home">
+    <div class="stats">
+      <div class="stat"><b id="sDue">0</b><small>reviews due</small></div>
+      <div class="stat"><b id="sNew">0</b><small>new words today</small></div>
+      <div class="stat"><b id="sStreak">0</b><small>day streak</small></div>
+    </div>
+    <button id="go" class="big">Studia</button>
+    <p class="hint" id="goHint" style="text-align:center;margin:8px 0 0"></p>
+
+    <section class="sect"><h2>Lessons</h2><div id="lessons" class="tile" style="background:var(--bg2);color:#fff;box-shadow:none;padding:6px 16px"></div></section>
+
+    <section class="sect">
+      <h2>Settings</h2>
+      <label class="set">New words per day <input id="newPer" type="number" min="0" max="100" step="5" style="width:90px"></label>
+      <label class="set">Read Italian aloud automatically <input id="auto" type="checkbox"></label>
+      <label class="set">Practice direction <select id="dir"><option value="both">Both ways</option><option value="it">Italian → English only</option></select></label>
+    </section>
+
+    <section class="sect">
+      <h2>Your data</h2>
+      <p class="hint" style="margin-top:0">Progress is saved on this device. Back it up now and then, and before switching phones.</p>
+      <div class="row">
+        <button class="ghost" id="exp">Download backup</button>
+        <button class="ghost" id="imp">Restore backup</button>
+        <button class="ghost" id="weak">Copy tricky words</button>
+      </div>
+      <input id="file" type="file" accept="application/json,.json" hidden>
+    </section>
+  </main>
+
+  <section id="study">
+    <div class="top"><button class="ghost" id="quit" aria-label="Back">✕</button><div class="bar"><i id="prog" style="width:0"></i></div><span class="pill" id="left">0</span></div>
+    <div class="tile card" id="card" tabindex="0" aria-live="polite"></div>
+    <button class="big" id="show">Show answer</button>
+    <div class="rate" id="rate" hidden>
+      <button class="r1" data-g="1">Again<small id="i1"></small></button>
+      <button class="r2" data-g="2">Hard<small id="i2"></small></button>
+      <button class="r3" data-g="3">Good<small id="i3"></small></button>
+      <button class="r4" data-g="4">Easy<small id="i4"></small></button>
+    </div>
+  </section>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+{
+// ---------- storage ----------
+const KEY='italiano.v1', DECKS='italiano.decks';
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+let S=load(KEY,null)||{items:{},days:{},newDays:{},settings:{newPer:10,auto:true,dir:'both'}};
+S.settings=Object.assign({newPer:10,auto:true,dir:'both'},S.settings||{});
+S.items=S.items||{};S.days=S.days||{};S.newDays=S.newDays||{};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Could not save progress on this device')}};
+let lessons=load(DECKS,[]);
+
+// ---------- dates (day rolls over at 4am) ----------
+const DAY=864e5;
+const dayKey=t=>{const d=new Date(t-4*36e5);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const nextRollover=()=>{const d=new Date();d.setHours(4,0,0,0);if(d.getTime()<=Date.now())d.setTime(d.getTime()+DAY);return d.getTime()};
+
+// ---------- FSRS-5 ----------
+const W=[0.40255,1.18385,3.173,15.69105,7.1949,0.5345,1.4604,0.0046,1.54575,0.1192,1.01925,1.9395,0.11,0.29605,2.2698,0.2315,2.9898,0.51655,0.6621];
+const F=19/81, DEC=-0.5;
+const clampD=d=>Math.min(10,Math.max(1,d));
+const D0=g=>clampD(W[4]-Math.exp(W[5]*(g-1))+1);
+const Rt=(t,s)=>Math.pow(1+F*t/s,DEC);
+function next(it,g,now){
+  // returns new state without mutating
+  if(!it){const s=W[g-1],d=D0(g);return{s,d,last:now,reps:1,lapses:g===1?1:0,due:g===1?now+60e3:now+ivl(s)*DAY}}
+  const t=(now-it.last)/DAY;let s;
+  if(dayKey(now)===dayKey(it.last)) s=it.s*Math.exp(W[17]*(g-3+W[18]));
+  else{const r=Rt(t,it.s);
+    if(g===1) s=Math.min(it.s,W[11]*Math.pow(it.d,-W[12])*(Math.pow(it.s+1,W[13])-1)*Math.exp(W[14]*(1-r)));
+    else s=it.s*(1+Math.exp(W[8])*(11-it.d)*Math.pow(it.s,-W[9])*(Math.exp(W[10]*(1-r))-1)*(g===2?W[15]:1)*(g===4?W[16]:1));}
+  s=Math.max(0.1,s);
+  let d=it.d+(-W[6]*(g-3))*(10-it.d)/9; d=clampD(W[7]*D0(4)+(1-W[7])*d);
+  return{s,d,last:now,reps:it.reps+1,lapses:it.lapses+(g===1?1:0),due:g===1?now+60e3:now+ivl(s)*DAY};
+}
+const ivl=s=>Math.min(36500,Math.max(1,Math.round(s)));
+const fmt=ms=>{const m=ms/6e4;if(m<60)return'<'+Math.max(1,Math.round(m))+'m';const d=Math.round(ms/DAY);return d<31?d+'d':d<365?Math.round(d/30)+'mo':(d/365).toFixed(1)+'y'};
+
+// ---------- items ----------
+function allItems(){const out=[];lessons.forEach((L,li)=>L.cards.forEach((c,ci)=>{
+  const ord=li*1e4+ci;
+  if(c.kind==='sound'){out.push({id:c.id+':s',c,dir:'s',ord,L});return}
+  out.push({id:c.id+':r',c,dir:'r',ord,L});
+  if(S.settings.dir==='both')out.push({id:c.id+':p',c,dir:'p',ord:ord+5e3,L});
+}));return out}
+function counts(){
+  const items=allItems(),end=nextRollover(),now=Date.now();
+  const due=items.filter(x=>S.items[x.id]&&S.items[x.id].due<end);
+  const doneNew=S.newDays[dayKey(now)]||0;
+  // new words count against the daily limit; the reverse card of a word you've already met is a free follow-up
+  const fresh=items.filter(x=>!S.items[x.id]&&x.dir!=='p').sort((a,b)=>a.ord-b.ord);
+  const follow=items.filter(x=>!S.items[x.id]&&x.dir==='p'&&S.items[x.c.id+':r']);
+  return{items,due,fresh,follow,newLeft:Math.max(0,Math.min(fresh.length,S.settings.newPer-doneNew))};
+}
+function streak(){let n=0,t=Date.now();if(!S.days[dayKey(t)])t-=DAY;while(S.days[dayKey(t)]){n++;t-=DAY}return n}
+
+// ---------- UI helpers ----------
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)}
+function itHTML(c){ // colour the article by gender
+  const m=/^(il |lo |la |l'|i |gli |le |un |una |uno |un')(.*)$/i.exec(c.it);
+  if(c.g&&m)return`<span class="art-${c.g}">${esc(m[1])}</span><span class="g-${c.g}">${esc(m[2])}</span>`;
+  return c.g?`<span class="g-${c.g}">${esc(c.it)}</span>`:esc(c.it);
+}
+
+// speech: uses the device's built-in Italian voice, which works offline
+let voice=null;
+function pickVoice(){const vs=speechSynthesis.getVoices().filter(v=>/^it/i.test(v.lang));voice=vs.find(v=>v.localService)||vs[0]||null}
+if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+function say(text){if(!('speechSynthesis' in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text.replace(/ vs\. /,', '));u.lang='it-IT';if(voice)u.voice=voice;u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+
+// ---------- home ----------
+function renderHome(){
+  const k=counts();
+  $('sDue').textContent=k.due.length;$('sNew').textContent=k.newLeft;$('sDue').textContent=k.due.length+k.follow.length;$('sStreak').textContent=streak();
+  const total=k.due.length+k.follow.length+k.newLeft;$('go').disabled=!total;
+  $('goHint').textContent=!lessons.length?'Connect once to download your first lesson.':total?`About ${Math.max(1,Math.round((total+k.newLeft)*.3))} min`:'All done for today. Bravo!';
+  $('lessons').innerHTML=lessons.map(L=>{const ids=k.items.filter(x=>x.L===L);const seen=ids.filter(x=>S.items[x.id]).length;
+    return`<div class="lesson"><div class="t">${esc(L.title)}<div class="bar"><i style="width:${ids.length?Math.round(seen/ids.length*100):0}%"></i></div></div><span class="n">${seen}/${ids.length}</span></div>`}).join('')||'<p class="hint">No lessons yet.</p>';
+  $('newPer').value=S.settings.newPer;$('auto').checked=S.settings.auto;$('dir').value=S.settings.dir;
+}
+
+// ---------- study session ----------
+let Q=[],cur=null,flipped=false,total=0,doneCount=0;
+function start(){
+  const k=counts(),rev=k.due.sort((a,b)=>S.items[a.id].due-S.items[b.id].due).concat(k.follow),fr=k.fresh.slice(0,k.newLeft);
+  Q=[];let i=0,j=0;while(i<rev.length||j<fr.length){for(let n=0;n<3&&i<rev.length;n++)Q.push(rev[i++]);if(j<fr.length)Q.push(fr[j++])}
+  total=Q.length;doneCount=0;if(!total)return;
+  $('home').style.display='none';$('study').style.display='flex';show();
+}
+function show(){
+  if(!Q.length)return finish();
+  cur=Q.shift();flipped=false;const c=cur.c,card=$('card');card.classList.remove('flipped');
+  const kind=cur.dir==='s'?'Pronunciation':!S.items[cur.id]?'New':cur.dir==='p'?'Say it in Italian':'Review';
+  let front,ask,ans;
+  if(cur.dir==='p'){front=`<div class="front en">${esc(c.en)}</div>`;ask='Come si dice?';ans=`<div class="ans">${itHTML(c)}</div>`}
+  else if(cur.dir==='s'){front=`<div class="front">${esc(c.it)}</div>`;ask='How do you pronounce it?';ans=`<div class="ans en">${esc(c.en)}</div>`}
+  else{front=`<div class="front">${itHTML(c)}</div>`;ask='What does it mean?';ans=`<div class="ans en">${esc(c.en)}</div>`}
+  const g=c.g?`<span class="gtag" style="background:var(--${c.g})">${c.g==='m'?'masculine':'feminine'}</span>`:'';
+  card.innerHTML=`<span class="kind">${kind}</span><button class="spk" id="spk" aria-label="Listen">🔊</button>${front}<div class="ask">${ask}</div><div class="back">${ans}${g}${c.note?`<div class="note">${esc(c.note)}</div>`:''}</div>`;
+  $('spk').onclick=e=>{e.stopPropagation();say(c.it)};
+  $('show').hidden=false;$('rate').hidden=true;
+  $('left').textContent=Q.length+1;$('prog').style.width=Math.round(doneCount/Math.max(1,total)*100)+'%';
+  if(S.settings.auto&&cur.dir==='r')say(c.it);
+}
+function flip(){
+  if(flipped||!cur)return;flipped=true;$('card').classList.add('flipped');$('show').hidden=true;$('rate').hidden=false;
+  const now=Date.now(),it=S.items[cur.id];for(let g=1;g<=4;g++)$('i'+g).textContent=fmt(next(it,g,now).due-now);
+  if(S.settings.auto&&cur.dir!=='r')say(cur.c.it);
+}
+function rate(g){
+  if(!flipped||!cur)return;const now=Date.now(),was=S.items[cur.id];
+  if(!was&&cur.dir!=='p'){const k=dayKey(now);S.newDays[k]=(S.newDays[k]||0)+1}
+  S.items[cur.id]=next(was,g,now);S.days[dayKey(now)]=(S.days[dayKey(now)]||0)+1;save();
+  if(g===1)Q.splice(Math.min(Q.length,4),0,cur);else doneCount++;
+  // unlock the production card for a brand-new word later in the same session
+  if(!was&&cur.dir==='r'&&S.settings.dir==='both'){const p=allItems().find(x=>x.id===cur.c.id+':p');if(p&&!S.items[p.id]&&!Q.includes(p)){Q.splice(Math.min(Q.length,6),0,p);total++}}
+  show();
+}
+function finish(){
+  cur=null;$('card').innerHTML=`<div class="done"><b>Fatto!</b><p>${doneCount} cards today. Streak: ${streak()} day${streak()===1?'':'s'}.</p></div>`;
+  $('show').hidden=true;$('rate').hidden=true;$('prog').style.width='100%';$('left').textContent='0';
+}
+function quit(){speechSynthesis?.cancel?.();$('study').style.display='none';$('home').style.display='block';renderHome()}
+
+// ---------- events ----------
+$('go').onclick=start;$('quit').onclick=quit;$('show').onclick=flip;$('card').onclick=()=>cur?flip():quit();
+$('rate').onclick=e=>{const b=e.target.closest('button');if(b)rate(+b.dataset.g)};
+document.addEventListener('keydown',e=>{if($('study').style.display!=='flex')return;
+  if(e.key===' '||e.key==='Enter'){e.preventDefault();flipped?rate(3):flip()}
+  else if(/^[1-4]$/.test(e.key))rate(+e.key);else if(e.key==='s'&&cur)say(cur.c.it);else if(e.key==='Escape')quit()});
+$('newPer').onchange=e=>{S.settings.newPer=Math.max(0,Math.min(100,+e.target.value||0));save();renderHome()};
+$('auto').onchange=e=>{S.settings.auto=e.target.checked;save()};
+$('dir').onchange=e=>{S.settings.dir=e.target.value;save();renderHome()};
+$('exp').onclick=()=>{const b=new Blob([JSON.stringify(S)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='italiano-backup-'+dayKey(Date.now())+'.json';document.body.appendChild(a);a.click();a.remove();toast('Backup saved')};
+$('imp').onclick=()=>$('file').click();
+$('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!d.items)throw 0;
+  // keep whichever review is newer for each card
+  for(const[k,v]of Object.entries(d.items))if(!S.items[k]||v.last>S.items[k].last)S.items[k]=v;
+  for(const[k,v]of Object.entries(d.days||{}))S.days[k]=Math.max(S.days[k]||0,v);
+  for(const[k,v]of Object.entries(d.newDays||{}))S.newDays[k]=Math.max(S.newDays[k]||0,v);
+  save();renderHome();toast('Backup restored')}catch(_){toast('That file is not an Italiano backup')}e.target.value=''};
+$('weak').onclick=async()=>{const byId=Object.fromEntries(allItems().map(x=>[x.id,x]));
+  const w=Object.entries(S.items).filter(([k,v])=>byId[k]&&(v.lapses>0||v.d>7)).sort((a,b)=>b[1].lapses-a[1].lapses||b[1].d-a[1].d).slice(0,25)
+    .map(([k,v])=>`${byId[k].c.it} = ${byId[k].c.en} (missed ${v.lapses}x)`);
+  const txt=w.length?'Words I keep missing:\n'+w.join('\n'):'No tricky words yet.';
+  try{await navigator.clipboard.writeText(txt);toast(w.length?'Copied. Paste it to Claude.':txt)}catch(_){toast('Copy failed')}};
+
+// ---------- decks: cached for offline, refreshed when online ----------
+async function refreshDecks(){
+  try{const idx=await (await fetch('decks/index.json',{cache:'no-cache'})).json();
+    const got=[];for(const l of idx.lessons){got.push(await (await fetch('decks/'+l.file,{cache:'no-cache'})).json())}
+    const before=lessons.reduce((n,L)=>n+L.cards.length,0),after=got.reduce((n,L)=>n+L.cards.length,0);
+    lessons=got;try{localStorage.setItem(DECKS,JSON.stringify(got))}catch(e){}
+    if(before&&after>before)toast(`${after-before} new cards added`);
+    if($('study').style.display!=='flex')renderHome();
+  }catch(e){/* offline: keep the saved decks */}
+}
+function net(){const on=navigator.onLine;$('net').textContent=on?'Offline ready':'Offline';$('net').classList.toggle('off',!on);if(on)refreshDecks()}
+addEventListener('online',net);addEventListener('offline',net);
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+renderHome();net();
+}
+</script>
+</body>
+</html>
